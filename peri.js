@@ -8,11 +8,14 @@ const firebaseConfig = {
 };
 
 const maximumFileSize = 100 * 1024 * 1024;
+const cloudinaryConfig = {
+  cloudName: "kkayap5",
+  uploadPreset: "JSTfiles"
+};
 
 firebase.initializeApp(firebaseConfig);
 
 const firestore = firebase.firestore();
-const firebaseStorage = firebase.storage();
 const momentsCollection = firestore.collection("peri-moments");
 
 function showStatus(message) {
@@ -100,16 +103,6 @@ function subscribeToMoments() {
   );
 }
 
-function createSafeFileName(fileName) {
-  const safeName = fileName
-    .normalize("NFKD")
-    .replace(/[^\w.-]+/g, "-")
-    .replace(/-{2,}/g, "-")
-    .replace(/^[-.]+|[-.]+$/g, "");
-
-  return safeName || "file";
-}
-
 async function uploadFile(file, category) {
   if (!file.type.startsWith("image/") && !file.type.startsWith("video/")) {
     showStatus("Можно загружать только фото и видео");
@@ -123,17 +116,29 @@ async function uploadFile(file, category) {
 
   try {
     showStatus("Загрузка...");
-    const timestamp = Date.now();
-    const safeName = createSafeFileName(file.name);
-    const storagePath = `peri-moments/${category}/${timestamp}-${safeName}`;
-    const uploadTask = firebaseStorage.ref(storagePath).put(file);
-    const uploadSnapshot = await uploadTask;
-    const url = await uploadSnapshot.ref.getDownloadURL();
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("upload_preset", cloudinaryConfig.uploadPreset);
+    formData.append("folder", `peri-moments/${category}`);
+
+    const uploadResponse = await fetch(
+      `https://api.cloudinary.com/v1_1/${cloudinaryConfig.cloudName}/auto/upload`,
+      {
+        method: "POST",
+        body: formData
+      }
+    );
+
+    const uploadData = await uploadResponse.json();
+
+    if (!uploadResponse.ok) {
+      throw new Error(uploadData.error?.message || "Cloudinary upload failed");
+    }
 
     await momentsCollection.add({
       category,
-      url,
-      storagePath,
+      url: uploadData.secure_url,
+      storagePath: uploadData.public_id,
       fileName: file.name,
       mediaType: file.type,
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
@@ -142,7 +147,15 @@ async function uploadFile(file, category) {
     showStatus("Материал добавлен");
   } catch (error) {
     console.error("Не удалось загрузить материал:", error);
-    showStatus("Не удалось загрузить материал");
+    if (error.code === "firestore/permission-denied") {
+      showStatus("Нельзя сохранить запись в базе");
+    } else if (error.message?.includes("Upload preset")) {
+      showStatus("Неверный Cloudinary upload preset");
+    } else if (error.message?.includes("Invalid cloud_name")) {
+      showStatus("Неверный Cloudinary cloud name");
+    } else {
+      showStatus("Не удалось загрузить материал");
+    }
   }
 }
 
