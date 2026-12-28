@@ -9,7 +9,7 @@ const firebaseConfig = {
 
 const maximumFileSize = 100 * 1024 * 1024;
 const cloudinaryConfig = {
-  cloudName: "kkayap5",
+  cloudName: "kkeayap5",
   uploadPreset: "JSTfiles"
 };
 
