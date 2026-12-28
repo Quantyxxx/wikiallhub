@@ -17,6 +17,7 @@ const players = [
   { id: "arsen", name: "Арсений", image: "players/arsen.jpg" },
   { id: "azat", name: "Азат", image: "players/azat.jpg" },
   { id: "din", name: "Дин", image: "players/din.jpg" },
+  { id: "janna", name: "Жанна", image: "players/janna.jpg" },
   { id: "turly", name: "Турлы", image: "players/vip.jpg" }
 ];
 
@@ -95,7 +96,7 @@ function normalizeState(parsedData) {
 
   lines.forEach((line) => {
     const savedLine = parsedData.lists?.[line.id] || {};
-    normalizedLists[line.id] = {
+    const normalizedLine = {
       S: Array.isArray(savedLine.S) ? savedLine.S : [],
       A: Array.isArray(savedLine.A) ? savedLine.A : [],
       B: Array.isArray(savedLine.B) ? savedLine.B : [],
@@ -107,6 +108,18 @@ function normalizeState(parsedData) {
         ? savedLine.unranked
         : players.map((player) => player.id)
     };
+
+    const assignedPlayerIds = new Set(
+      tiers.flatMap((tier) => normalizedLine[tier]).concat(normalizedLine.unranked)
+    );
+
+    players.forEach((player) => {
+      if (!assignedPlayerIds.has(player.id)) {
+        normalizedLine.unranked.push(player.id);
+      }
+    });
+
+    normalizedLists[line.id] = normalizedLine;
   });
 
   return {
