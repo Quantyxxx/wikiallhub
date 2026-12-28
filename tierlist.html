@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тир-лист игроков - Альянсhub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <button id="menu-toggle" aria-label="Открыть меню">☰</button>
+  <aside id="sitebar">
+    <div class="site-head">
+      <span>Альянсhub</span>
+    </div>
+    <nav class="site-nav">
+      <a href="Main.html">Главная</a>
+      <a href="members.html">Участники</a>
+      <a href="tierlist.html">Тир-лист игроков</a>
+      <a href="peri.html">Отдельно для Пери)))</a>
+    </nav>
+  </aside>
+
+  <main class="tier-page">
+    <header class="tier-header">
+      <h1>Тир-лист игроков</h1>
+      <p>Перетащи карточку игрока в нужный тир. Для каждой линии список сохраняется отдельно.</p>
+    </header>
+
+    <div class="tier-toolbar">
+      <div id="line-buttons" class="line-buttons" aria-label="Выбор линии"></div>
+      <div class="tier-actions">
+        <button id="editor-login" type="button">Войти в редактор</button>
+        <button id="save-tier-list" type="button">Сохранить</button>
+        <button id="reset-tier-list" type="button">Сбросить линию</button>
+      </div>
+    </div>
+
+    <p id="tier-status" class="tier-status" aria-live="polite"></p>
+    <div id="tier-list" class="tier-list"></div>
+
+    <section class="unranked-section">
+      <h2>Карточки игроков</h2>
+      <div id="unranked-players" class="unranked-players"></div>
+    </section>
+
+  </main>
+
+  <div id="editor-auth" class="editor-auth" hidden>
+    <form id="editor-auth-form" class="editor-auth-dialog">
+      <h2>Вход в редактор</h2>
+      <p>Для изменения тир-листа нужен пароль.</p>
+      <input id="editor-password" type="password" autocomplete="current-password" required>
+      <p id="editor-auth-error" class="editor-auth-error" aria-live="polite"></p>
+      <div class="editor-auth-actions">
+        <button type="submit">Войти</button>
+        <button id="editor-auth-close" type="button">Отмена</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="tierlist.js"></script>
+</body>
+</html>

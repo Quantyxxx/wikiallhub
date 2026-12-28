@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Отдельно для Пери))) - Альянсhub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="peri-body">
+  <button id="menu-toggle" aria-label="Открыть меню">☰</button>
+  <aside id="sitebar">
+    <div class="site-head">
+      <span>Альянсhub</span>
+    </div>
+    <nav class="site-nav">
+      <a href="Main.html">Главная</a>
+      <a href="members.html">Участники</a>
+      <a href="tierlist.html">Тир-лист игроков</a>
+      <a href="peri.html">Отдельно для Пери)))</a>
+    </nav>
+  </aside>
+
+  <main id="peri-content" class="peri-page" hidden>
+    <header class="peri-header">
+      <h1>Отдельно для Пери)))</h1>
+      <p>Даже нарезку моментов делать ненужно))))</p>
+      <div class="peri-system-line" aria-hidden="true">
+        <span class="peri-system-dot"></span>
+        CHANNEL 07 // SIGNAL UNSTABLE
+      </div>
+    </header>
+
+    <p id="peri-status" class="peri-status" aria-live="polite"></p>
+
+    <div class="peri-grid">
+      <section class="peri-section">
+        <div class="peri-section-head">
+          <h2>Моменты Турлы</h2>
+        </div>
+        <div id="turly-moments" class="peri-moments"></div>
+        <div class="peri-upload-row">
+          <button class="peri-upload-button" data-category="turly" type="button">
+            Добавить фото или видео
+          </button>
+          <input class="peri-file-input" data-category="turly" type="file"
+            accept="image/*,video/*" hidden>
+        </div>
+      </section>
+
+      <section class="peri-section">
+        <div class="peri-section-head">
+          <h2>Моменты других</h2>
+        </div>
+        <div id="others-moments" class="peri-moments"></div>
+        <div class="peri-upload-row">
+          <button class="peri-upload-button" data-category="others" type="button">
+            Добавить фото или видео
+          </button>
+          <input class="peri-file-input" data-category="others" type="file"
+            accept="image/*,video/*" hidden>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="peri-warning" class="peri-warning">
+    <div class="peri-warning-dialog" role="dialog" aria-modal="true"
+      aria-labelledby="peri-warning-title">
+      <h1 id="peri-warning-title">Предупреждение</h1>
+      <p>
+        Видеоматериалы на данной странице могут шокировать, вызвать ощущение
+        тошноты или рвоты. Продолжайте только если готовы увидеть такой контент.
+      </p>
+      <button id="peri-warning-confirm" type="button">Мне есть 18 лет, продолжить</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
+  <script src="peri.js"></script>
+</body>
+</html>
